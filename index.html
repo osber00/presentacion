@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taller: Lanzamiento de Software - Sucre</title>
+    <style>
+        :root {
+            /* Paleta de Colores para Concentración */
+            --bg-color: #f4f7f6; /* Gris muy suave, casi blanco */
+            --text-main: #2c3e50; /* Gris azulado oscuro */
+            --text-secondary: #5d6d7e; /* Gris medio para subtítulos */
+            
+            /* Colores de los Pilares (Tonos más sobrios y profesionales) */
+            --accent-tech: #2980b9; /* Azul Sólido */
+            --accent-comercial: #d35400; /* Terracota/Naranja quemado */
+            --accent-comunicativo: #8e44ad; /* Violeta/Púrpura */
+            
+            --sucre-gold: #f1c40f; /* Dorado para resaltar lo local */
+            --card-bg: #ffffff;
+            --shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            overflow: hidden;
+        }
+
+        /* --- Estructura del Slide Deck --- */
+        #presentation-container {
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            background: linear-gradient(135deg, #f4f7f6 0%, #e6e9f0 100%);
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 80%;
+            height: 85%; /* Un poco más de espacio */
+            padding: 4% 10%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+            transform: translateY(20px); /* Efecto de subida */
+        }
+
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+            z-index: 10;
+        }
+
+        /* --- Tipografía --- */
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-main);
+            font-weight: 700;
+            letter-spacing: -1px;
+        }
+        
+        h1.main-title { 
+            color: var(--accent-tech); 
+            font-size: 4.5rem;
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            border-bottom: 3px solid var(--sucre-gold);
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+
+        h3 {
+            font-size: 1.8rem;
+            color: var(--text-main);
+            margin-top: 10px;
+        }
+
+        p, li {
+            font-size: 1.5rem;
+            line-height: 1.6;
+            color: #34495e;
+            margin-bottom: 1rem;
+        }
+
+        /* Listas personalizadas */
+        ul { list-style-type: none; padding-left: 0; }
+        ul li {
+            margin-bottom: 15px;
+            padding-left: 30px;
+            position: relative;
+        }
+        ul li::before {
+            content: "✓";
+            color: var(--accent-tech);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        /* --- Cajas de Definición (Glosario) --- */
+        .definition-box {
+            background-color: var(--card-bg);
+            padding: 25px;
+            border-left: 6px solid var(--sucre-gold);
+            border-radius: 0 8px 8px 0;
+            margin: 25px 0;
+            box-shadow: var(--shadow);
+            font-size: 1.3rem;
+        }
+        .definition-box strong { color: var(--text-main); font-size: 1.4rem; display: block; margin-bottom: 10px;}
+
+        /* --- Elementos de los Pilares --- */
+        .pillars-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 40px;
+        }
+        .pillar-box {
+            text-align: center;
+            width: 28%;
+            padding: 30px;
+            border-radius: 12px;
+            background: var(--card-bg);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+        .pillar-box:hover { transform: translateY(-5px); }
+
+        .tech-box h3 { color: var(--accent-tech); }
+        .comm-box h3 { color: var(--accent-comercial); }
+        .mkt-box h3 { color: var(--accent-comunicativo); }
+        
+        .pillar-icon { 
+            font-size: 3.5rem; 
+            display: block; 
+            margin-bottom: 15px;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+        }
+
+        /* --- Matriz Launch Pad (Diseño de Tarjetas) --- */
+        .matrix-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 25px;
+            margin-top: 20px;
+        }
+        
+        .matrix-col {
+            background: transparent;
+        }
+
+        .matrix-col h4 {
+            text-align: center;
+            padding: 12px;
+            font-size: 1.3rem;
+            margin-bottom: 0;
+            border-radius: 8px 8px 0 0;
+            color: white;
+            font-weight: 600;
+        }
+
+        .tech-header { background-color: var(--accent-tech); }
+        .sale-header { background-color: var(--accent-comercial); }
+        .comm-header { background-color: var(--accent-comunicativo); }
+
+        .matrix-card {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 0 0 8px 8px;
+            min-height: 200px;
+            box-shadow: var(--shadow);
+            border: 1px solid #eee;
+        }
+        .matrix-card ul li { 
+            font-size: 1.1rem; 
+            margin-bottom: 10px; 
+            color: #555;
+            border-bottom: 1px solid #f0f0f0;
+            padding-bottom: 5px;
+        }
+        .matrix-card ul li::before { content: "•"; color: #ccc; }
+
+        /* --- Elementos de Contexto Local --- */
+        .sucre-context {
+            color: #7f8c8d;
+            font-style: italic;
+            font-weight: 500;
+        }
+        
+        .local-highlight {
+            background-color: #fff9c4; /* Amarillo pastel muy suave */
+            padding: 2px 8px;
+            border-radius: 4px;
+            color: #333;
+        }
+
+        /* --- Controles --- */
+        .controls {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 20;
+            background: white;
+            padding: 10px;
+            border-radius: 50px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        button {
+            background-color: var(--accent-tech);
+            border: none;
+            color: white;
+            padding: 12px 24px;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-left: 5px;
+            border-radius: 25px;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        button:hover { 
+            background-color: #1f618d; 
+            transform: scale(1.05);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        /* --- Utilidades --- */
+        .centered-content {
+            text-align: center;
+        }
+        .emoji-lg { font-size: 4rem; }
+
+    </style>
+</head>
+<body>
+
+<div id="presentation-container">
+
+    <!-- SLIDE 1: Título -->
+    <div class="slide active centered-content">
+        <h1 class="main-title">Lanzamiento de Software 360°</h1>
+        <h2>De la Idea al Mercado en Sucre</h2>
+        <p>Estrategia Técnica, Comercial y Comunicativa para Emprendedores Locales.</p>
+        <div style="margin-top: 40px;" class="emoji-lg">
+            💻 🤝 📢
+        </div>
+        <p style="margin-top: 30px;" class="sucre-context">Edición Especial: Sincelejo & Región</p>
+    </div>
+
+    <!-- SLIDE 2: Rompehielo -->
+    <div class="slide">
+        <h2>Introducción</h2>
+        <h1>¿Cuál es la App que más usan diariamente?</h1>
+        <p>Y más importante: <strong style="color: var(--accent-comercial);">¿Por qué no pueden vivir sin ella?</strong></p>
+        <div class="definition-box">
+            <p><strong>Reflexión:</strong> Rara vez es por el código complejo, suele ser por el problema específico que resuelve en sus vidas.</p>
+        </div>
+    </div>
+
+    <!-- SLIDE 3: La Realidad -->
+    <div class="slide centered-content">
+        <h2>El Problema Común</h2>
+        <p>Muchos emprendedores creen erróneamente:</p>
+        <h1 style="color: #c0392b;">"Si construyo el mejor software, los clientes vendrán solos".</h1>
+        <p class="emoji-lg">❌ FALSO</p>
+        <p>Sin una estrategia de venta y comunicación, el mejor código se queda guardado en un disco duro.</p>
+    </div>
+
+    <!-- SLIDE 4: Los 3 Pilares (Overview) -->
+    <div class="slide">
+        <h2 style="text-align: center; border: none; display: block;">El Triángulo del Éxito</h2>
+        <p style="text-align: center;">Para lanzar software con éxito, necesitas equilibrio:</p>
+        <div class="pillars-container">
+            <div class="pillar-box tech-box">
+                <span class="pillar-icon">⚙️</span>
+                <h3>1. Técnico</h3>
+                <p>"Que funcione y escale"</p>
+            </div>
+            <div class="pillar-box comm-box">
+                 <span class="pillar-icon">💰</span>
+                <h3>2. Comercial</h3>
+                <p>"Que sea rentable"</p>
+            </div>
+            <div class="pillar-box mkt-box">
+                 <span class="pillar-icon">📣</span>
+                <h3>3. Comunicativo</h3>
+                <p>"Que enamore"</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 5: Pilar 1 - Técnico -->
+    <div class="slide">
+        <h2 style="border-color: var(--accent-tech); color: var(--accent-tech);">Pilar 1: Aspecto Técnico</h2>
+        <h1>No busques la perfección, busca la solución.</h1>
+        
+        <div class="definition-box" style="border-left-color: var(--accent-tech);">
+            <strong>Concepto Clave: MVP (Minimum Viable Product)</strong>
+            <p>No es un producto "a medias". Es la versión más simple de tu software que soluciona el problema principal del cliente. Es para aprender, no para lucirse.</p>
+        </div>
+    </div>
+
+    <!-- SLIDE 6: Técnico en Sucre (Desafío) -->
+    <div class="slide">
+        <h2 style="border-color: var(--accent-tech); color: var(--accent-tech);">El Desafío Técnico en Sucre</h2>
+        <ul>
+            <li><strong>Conectividad Inestable:</strong> En zonas rurales de la Mojana o el Golfo, el internet va y viene. Si tu software depende 100% de la nube en tiempo real, fallará.</li>
+            <li><strong>El Dispositivo del Usuario:</strong> Es probable que tu cliente use un Android de gama media, no un iPhone de última generación o una MacBook.</li>
+        </ul>
+        <p class="sucre-context">👉 Tu software no puede ser pesado ni exigir internet de fibra óptica constante.</p>
+    </div>
+
+    <!-- SLIDE 7: Técnico en Sucre (Solución) -->
+    <div class="slide">
+        <h2 style="border-color: var(--accent-tech); color: var(--accent-tech);">La Solución Local</h2>
+        <h1>Diseño "Offline-First"</h1>
+        <p>Diseña la App para que permita trabajar sin señal y guarde los datos localmente en el celular. Cuando el usuario vuelva a tener wifi, la App sincroniza.</p>
+        <div class="definition-box" style="border-left-color: var(--sucre-gold);">
+            <strong>Ejemplo Real:</strong>
+            <p>Una App para un ganadero que registra pesos en el campo (sin señal) y envía el reporte automáticamente al llegar al pueblo.</p>
+        </div>
+    </div>
+
+    <!-- SLIDE 8: Pilar 2 - Comercial -->
+    <div class="slide">
+        <h2 style="border-color: var(--accent-comercial); color: var(--accent-comercial);">Pilar 2: Aspecto Comercial</h2>
+        <h1>Si no hay ventas, no hay empresa. Es un hobby caro.</h1>
+        
+        <div class="definition-box" style="border-left-color: var(--accent-comercial);">
+            <strong>SaaS (Software as a Service)</strong>
+            <p>Vender tu software como una suscripción (arriendo mensual). Ej: Netflix, Spotify.</p>
+        </div>
+        <div class="definition-box" style="border-left-color: var(--accent-comercial);">
+            <strong>Churn Rate (Tasa de Cancelación)</strong>
+            <p>El porcentaje de clientes que dejan de pagarte cada mes. En el lanzamiento, tu meta es mantenerlo bajo.</p>
+        </div>
+    </div>
+
+    <!-- SLIDE 9: Comercial en Sucre (Desafío) -->
+    <div class="slide">
+        <h2 style="border-color: var(--accent-comercial); color: var(--accent-comercial);">El Desafío Comercial Local</h2>
+        <h1>La Barrera de la Desconfianza</h1>
+        <p>En nuestra región, el cliente aún siente miedo de "meter la tarjeta" en una web desconocida.</p>
+        <p>Además, el software es intangible. Es difícil para algunos entender por qué pagar por algo que "no se puede tocar", a diferencia de comprar insumos o maquinaria.</p>
+    </div>
+
+    <!-- SLIDE 10: Comercial en Sucre (Solución) -->
+    <div class="slide">
+        <h2 style="border-color: var(--accent-comercial); color: var(--accent-comercial);">Estrategias de Venta Local</h2>
+        <ul>
+            <li><strong>Medios de Pago Familiares:</strong> Es obligatorio integrar <span class="local-highlight">Nequi, DaviPlata y PSE</span>. Si pides tarjeta de crédito obligatoria, perderás el 70% del mercado local.</li>
+            <li><strong>Venta Consultiva ("Cara a Cara"):</strong> Ofrece: "Pruébalo gratis 15 días y yo mismo voy a tu negocio y te enseño a usarlo". La confianza cierra la venta.</li>
+            <li><strong>Modelo Freemium:</strong> Una versión gratuita limitada para que pierdan el miedo.</li>
+        </ul>
+    </div>
+
+    <!-- SLIDE 11: Pilar 3 - Comunicativo -->
+    <div class="slide">
+        <h2 style="border-color: var(--accent-comunicativo); color: var(--accent-comunicativo);">Pilar 3: Aspecto Comunicativo</h2>
+        <h1>No vendas características, vende superpoderes.</h1>
+        <p>Al cliente no le importa tu "algoritmo de IA basado en la nube". Le importa qué problema le quitas de encima.</p>
+        <br>
+        <div style="background: #ffebee; padding: 15px; border-radius: 8px; margin-bottom: 10px;">
+            <span style="color: #c0392b; font-weight: bold;">❌ Mal:</span> "Software contable con integración API REST."
+        </div>
+        <div style="background: #e8f5e9; padding: 15px; border-radius: 8px;">
+            <span style="color: #27ae60; font-weight: bold;">✅ Bien:</span> "Controla las cuentas de tu negocio desde la hamaca en Coveñas."
+        </div>
+    </div>
+
+    <!-- SLIDE 12: Comunicativo en Sucre (Canales) -->
+    <div class="slide">
+        <h2 style="border-color: var(--accent-comunicativo); color: var(--accent-comunicativo);">Los Reyes del Tracción en Sucre</h2>
+        <div style="display: flex; justify-content: center; gap: 40px; text-align: center; margin-top: 30px;">
+            <div style="width: 45%;">
+                <span style="font-size: 4rem;">🟢</span>
+                <h3>WhatsApp Marketing</h3>
+                <p>Crucial para soporte inmediato y cierre de ventas. Usa listas de difusión y estados.</p>
+            </div>
+            <div style="width: 45%;">
+                <span style="font-size: 4rem;">📱</span>
+                <h3>Instagram / TikTok</h3>
+                <p>Para mostrar el "detrás de cámaras", educar visualmente y generar confianza local.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 13: Comunicativo en Sucre (Voz a Voz) -->
+    <div class="slide">
+        <h2 style="border-color: var(--accent-comunicativo); color: var(--accent-comunicativo);">El Poder del "Voz a Voz" Digital</h2>
+        <p>En ciudades intermedias, la reputación lo es todo.</p>
+        
+        <div class="definition-box" style="border-left-color: var(--accent-comunicativo);">
+            <strong>Early Adopters (Primeros Adoptantes)</strong>
+            <p>Esos primeros clientes "locos" que confían en ti aunque tu software tenga errores. En Sucre, busca a los líderes de opinión locales en tu nicho (el ganadero respetado, el dueño del restaurante popular).</p>
+        </div>
+        <p class="centered-content" style="font-weight: bold;">Si 3 líderes locales lo usan, el resto confiará.</p>
+    </div>
+
+    <!-- SLIDE 14: LA MATRIZ "LAUNCH PAD" -->
+    <div class="slide centered-content">
+        <h1>La Matriz de Lanzamiento</h1>
+        <p>Cómo se ven los 3 pilares trabajando juntos en el tiempo.</p>
+        <span class="emoji-lg">🗓️</span>
+    </div>
+
+    <!-- SLIDE 15: Matriz - ETAPA PRE-LANZAMIENTO -->
+    <div class="slide">
+        <h2>Etapa 1: Pre-Lanzamiento</h2>
+        <p>Objetivo: Generar expectativa y validar que no explote.</p>
+        <div class="matrix-grid">
+            <div class="matrix-col">
+                <h4 class="tech-header">⚙️ Técnico</h4>
+                <div class="matrix-card">
+                    <ul>
+                        <li></li>
+                        <li>Pruebas de carga (Beta cerrada).</li>
+                        <li>Corregir "Bugs" críticos.</li>
+                        <li>Asegurar seguridad de datos.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="matrix-col">
+                <h4 class="sale-header">💰 Comercial</h4>
+                <div class="matrix-card">
+                    <ul>
+                        <li>Definir precios (Pricing).</li>
+                        <li>Alistar Nequi/Bancos.</li>
+                        <li>Crear oferta "Fundadores".</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="matrix-col">
+                <h4 class="comm-header">📣 Comunicativo</h4>
+                <div class="matrix-card">
+                    <ul>
+                        <li>Campaña de intriga (Teasers).</li>
+                        <li>Crear Lista de Espera (WhatsApp).</li>
+                        <li>Landing Page simple.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 16: Matriz - ETAPA DÍA D -->
+    <div class="slide">
+        <h2>Etapa 2: El Día D (¡Lanzamiento!)</h2>
+        <p>Objetivo: Máxima visibilidad y cero fricción en la compra.</p>
+        <div class="matrix-grid">
+            <div class="matrix-col">
+                <h4 class="tech-header">⚙️ Técnico</h4>
+                <div class="matrix-card">
+                    <ul>
+                        <li>Monitoreo de servidores en vivo.</li>
+                        <li>Soporte técnico alerta máxima.</li>
+                        <li>Listos para "Hotfixes" (parches).</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="matrix-col">
+                <h4 class="sale-header">💰 Comercial</h4>
+                <div class="matrix-card">
+                    <ul>
+                        <li>Ventas por WhatsApp al instante.</li>
+                        <li>Habilitar pasarela de pagos.</li>
+                        <li>Asegurar el "Onboarding".</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="matrix-col">
+                <h4 class="comm-header">📣 Comunicativo</h4>
+                <div class="matrix-card">
+                    <ul>
+                        <li>Live en Instagram / Webinar.</li>
+                        <li>Grupos de difusión.</li>
+                        <li>Email: "Ya estamos en vivo".</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 17: Matriz - ETAPA POST-LANZAMIENTO -->
+    <div class="slide">
+        <h2>Etapa 3: Post-Lanzamiento</h2>
+        <p>Objetivo: Retener a los clientes y aprender rápido.</p>
+        <div class="matrix-grid">
+            <div class="matrix-col">
+                <h4 class="tech-header">⚙️ Técnico</h4>
+                <div class="matrix-card">
+                    <ul>
+                        <li>[Image of user feedback loop diagram]</li>
+                        <li>Actualizaciones basadas en feedback.</li>
+                        <li>Estabilización del sistema.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="matrix-col">
+                <h4 class="sale-header">💰 Comercial</h4>
+                <div class="matrix-card">
+                    <ul>
+                        <li>Llamar a usuarios registrados (No pagos).</li>
+                        <li>Medir CAC (Costo Adquisición).</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="matrix-col">
+                <h4 class="comm-header">📣 Comunicativo</h4>
+                <div class="matrix-card">
+                    <ul>
+                        <li>Compartir testimonios de éxito.</li>
+                        <li>Tutoriales de video.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 18: Conclusiones -->
+    <div class="slide">
+        <h1>Conclusiones para Sucre</h1>
+        <div style="background: white; padding: 40px; border-radius: 10px; box-shadow: var(--shadow);">
+            <ul>
+                <li>El software nunca se termina, el lanzamiento es solo el comienzo.</li>
+                <li>En nuestra región, la tecnología se vende con <strong>calidez humana y soporte cercano</strong>.</li>
+                <li>"Mejor hecho que perfecto". Lanza tu MVP, escucha al mercado local y ajusta rápido.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- SLIDE 19: Cierre -->
+    <div class="slide centered-content">
+        <h1>¡Manos a la obra!</h1>
+        <p class="emoji-lg">🚀</p>
+        <p>¿Preguntas?</p>
+    </div>
+
+</div>
+
+<!-- Controles de Navegación -->
+<div class="controls">
+    <button onclick="prevSlide()">❮ Anterior</button>
+    <button onclick="nextSlide()">Siguiente ❯</button>
+</div>
+
+<script>
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    const totalSlides = slides.length;
+
+    function showSlide(index) {
+        slides.forEach((slide, i) => {
+            slide.classList.remove('active');
+            if (i === index) {
+                slide.classList.add('active');
+            }
+        });
+    }
+
+    function nextSlide() {
+        if (currentSlide < totalSlides - 1) {
+            currentSlide++;
+            showSlide(currentSlide);
+        }
+    }
+
+    function prevSlide() {
+        if (currentSlide > 0) {
+            currentSlide--;
+            showSlide(currentSlide);
+        }
+    }
+
+    // Navegación con teclado
+    document.addEventListener('keydown', function(event) {
+        if (event.key === "ArrowRight") {
+            nextSlide();
+        } else if (event.key === "ArrowLeft") {
+            prevSlide();
+        }
+    });
+
+    // Inicializar
+    showSlide(currentSlide);
+</script>
+
+</body>
+</html>
